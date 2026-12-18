@@ -1,0 +1,196 @@
+/* ==========================================================================
+   NOOR · explore.css — the Observatory bento of eight rooms
+   ========================================================================== */
+.explore { background: linear-gradient(180deg, transparent, rgba(var(--violet-rgb), .05) 20% 80%, transparent); }
+.explore-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense; gap: clamp(14px, 1.6vw, 20px);
+}
+.ex-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 350px;
+  border-radius: 28px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 22px 50px -34px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .45s var(--ease), border-color .35s ease, box-shadow .45s ease;
+  will-change: transform;
+}
+.ex-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px 220px at var(--mx, 50%) var(--my, 0%), rgba(var(--gold-rgb), .12), transparent 70%);
+  opacity: 0; transition: opacity .45s ease;
+}
+.ex-card:hover { transform: translateY(-6px); border-color: rgba(var(--gold-rgb), .38); box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .6), 0 0 60px -34px rgba(var(--gold-rgb), .5), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.ex-card:hover::after { opacity: 1; }
+.ex-feature { grid-column: span 2; grid-row: span 2; min-height: 0; }
+.ex-card:last-child { grid-column: span 2; }
+
+.ex-art {
+  position: relative; flex: 0 0 auto; height: 172px; overflow: hidden;
+  display: grid; place-items: center; border-bottom: 1px solid var(--line);
+  background: linear-gradient(150deg, var(--card-flat), transparent);
+}
+.ex-art svg { overflow: visible; }
+.ex-feature .ex-art { flex: 1 1 54%; min-height: 280px; height: auto; padding: 26px 18px 22px; }
+
+/* ---- 01 · the game ------------------------------------------------ */
+.art-game {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(var(--gold-rgb), .16), transparent 62%),
+    linear-gradient(160deg, rgba(var(--violet-rgb), .15), rgba(var(--aqua-rgb), .06) 55%, transparent);
+}
+/* ---- 02 · the atlas ----------------------------------------------- */
+.art-atlas { color: var(--gold); background: radial-gradient(ellipse at 50% 60%, rgba(var(--gold-rgb), .16), transparent 68%), linear-gradient(160deg, var(--card-flat), transparent); }
+.art-atlas svg { width: 72%; height: auto; }
+.art-const-lines path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawLine 4.8s ease-in-out infinite alternate; opacity: .8; }
+.art-atlas svg path:nth-child(2) { animation-delay: .5s; }
+@keyframes drawLine { 0% { stroke-dashoffset: 160; } 55%, 100% { stroke-dashoffset: 0; } }
+.art-const-stars circle { filter: drop-shadow(0 0 5px currentColor); transform-box: fill-box; transform-origin: center; animation: starBreathe 3.2s ease-in-out infinite alternate; }
+.art-const-stars circle:nth-child(2n) { animation-delay: -1.2s; }
+.art-const-stars circle:nth-child(3n) { animation-delay: -2.1s; }
+@keyframes starBreathe { from { transform: scale(.82); opacity: .65; } to { transform: scale(1.12); opacity: 1; } }
+
+/* ---- 03 · raga lab ------------------------------------------------ */
+.art-raga { color: var(--aqua); background: radial-gradient(ellipse at 40% 45%, rgba(var(--aqua-rgb), .16), transparent 66%), radial-gradient(ellipse at 85% 80%, rgba(var(--rose-rgb), .12), transparent 55%), linear-gradient(160deg, var(--card-flat), transparent); }
+.art-raga svg { width: 72%; height: auto; }
+.art-raga-path { stroke: var(--aqua); stroke-width: 2.2; stroke-dasharray: 320; stroke-dashoffset: 320; animation: drawLine2 5s ease-in-out infinite alternate; }
+@keyframes drawLine2 { 0% { stroke-dashoffset: 320; } 60%, 100% { stroke-dashoffset: 0; } }
+.art-raga-dots circle { fill: var(--gold); transform-box: fill-box; transform-origin: center; animation: starBreathe 2.6s ease-in-out infinite alternate; }
+.art-raga-dots circle:nth-child(2n) { fill: var(--rose); animation-delay: -1s; }
+.art-raga-dots circle:nth-child(3n) { fill: var(--cream); animation-delay: -1.7s; }
+
+/* ---- 04 · secret chamber ------------------------------------------ */
+.art-secrets {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(var(--rose-rgb), .16), transparent 66%),
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(var(--gold-rgb), .035) 14px 15px),
+    linear-gradient(160deg, var(--card-flat), transparent);
+}
+.env {
+  position: relative; width: 112px; height: 76px; border-radius: 10px;
+  background: linear-gradient(160deg, #f9ecd4, #dcc29a); color: #6b2c0c;
+  box-shadow: 0 20px 34px -14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .65);
+  animation: envFloat 4.2s ease-in-out infinite alternate;
+}
+@keyframes envFloat { from { transform: translateY(-4px) rotate(-4deg); } to { transform: translateY(5px) rotate(2deg); } }
+.env-flap {
+  position: absolute; left: 0; top: 0; width: 100%; height: 62%;
+  background: linear-gradient(175deg, #f2dfc0, #cfb084);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center; border-radius: 10px 10px 0 0;
+  animation: envFlap 4.6s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes envFlap { 0%, 30%, 100% { transform: rotateX(0deg); } 52%, 66% { transform: rotateX(56deg); } }
+.env-seal {
+  position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); z-index: 3;
+  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #5b2108;
+  background: radial-gradient(circle at 35% 30%, #ffe9ad, #ffc857 52%, #e58a31);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, .25), 0 4px 10px rgba(0, 0, 0, .35);
+}
+.env-shadow { position: absolute; left: 12%; right: 12%; bottom: -13px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .32); filter: blur(5px); }
+.art-count {
+  position: absolute; right: 16px; bottom: 2px;
+  font-family: var(--font-display); font-weight: 650; font-size: 72px; line-height: 1; letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 1px var(--line-2); opacity: .8; pointer-events: none;
+}
+
+/* ---- 05 · three tongues ------------------------------------------- */
+.art-lang { background: radial-gradient(ellipse at 30% 30%, rgba(var(--gold-rgb), .16), transparent 55%), radial-gradient(ellipse at 76% 72%, rgba(var(--violet-rgb), .18), transparent 58%), linear-gradient(160deg, var(--card-flat), transparent); }
+.lang-bubble {
+  position: absolute; display: grid; place-items: center; border-radius: 50%;
+  font-family: var(--font-display); font-weight: 650; color: #1d1305;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .45);
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.lang-bubble.b1 { width: 60px; height: 60px; left: 16%; top: 18%; background: radial-gradient(circle at 35% 30%, #fff0b8, #ffd166 58%, #f0a233); font-size: 27px; }
+.lang-bubble.b2 { width: 52px; height: 52px; left: 37%; bottom: 14%; background: radial-gradient(circle at 35% 30%, #d8fff9, #7ff5e6 58%, #2aa89a); font-size: 22px; animation-delay: -1.3s; animation-duration: 4.8s; }
+.lang-bubble.b3 { width: 44px; height: 44px; right: 14%; top: 18%; background: radial-gradient(circle at 35% 30%, #ffe1ea, #ff8fae 58%, #d94d76); color: #2a0b14; font-size: 14px; animation-delay: -2.4s; animation-duration: 3.6s; }
+.lang-arrow {
+  position: absolute; right: 30%; bottom: 20%; font-size: 40px; font-weight: 300; color: var(--ink-2);
+  transform: rotate(-12deg); opacity: .75; text-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+}
+
+/* ---- 06 · duality -------------------------------------------------- */
+.art-theme { background: radial-gradient(ellipse at 25% 35%, rgba(var(--violet-rgb), .18), transparent 55%), radial-gradient(ellipse at 78% 65%, rgba(var(--saffron-rgb), .2), transparent 58%), linear-gradient(160deg, var(--card-flat), transparent); }
+.duality {
+  position: relative; width: 164px; height: 98px; border-radius: 999px; overflow: hidden;
+  border: 2px solid var(--line-2); box-shadow: 0 22px 36px -16px rgba(0, 0, 0, .55), inset 0 0 24px rgba(0, 0, 0, .25);
+  transform: rotate(-6deg);
+}
+.d-half { position: absolute; top: 0; bottom: 0; width: 64%; }
+.d-night { left: 0; clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); background: linear-gradient(160deg, #0a0b28, #1a1145); }
+.d-night i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 6px #fff3d6; animation: starTwinkle 2.4s ease-in-out infinite alternate; }
+.d-night i:nth-child(1) { left: 18%; top: 24%; } .d-night i:nth-child(2) { left: 38%; top: 62%; width: 2px; height: 2px; animation-delay: -.8s; }
+.d-night i:nth-child(3) { left: 52%; top: 22%; width: 2px; height: 2px; animation-delay: -1.5s; } .d-night i:nth-child(4) { left: 12%; top: 70%; animation-delay: -1.1s; }
+.d-day { right: 0; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #ffe1b4, #ffab72 60%, #ef7c54); }
+.d-day b { position: absolute; left: 22%; right: 0; bottom: 0; height: 42%; background: radial-gradient(ellipse at 50% 100%, #b33c2e 0 40%, transparent 41%), radial-gradient(ellipse at 80% 100%, #8d2b39 0 34%, transparent 35%); opacity: .75; }
+.d-sun {
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 32%, #fffbe8, #ffd166 55%, #ff9a45);
+  box-shadow: 0 0 22px 5px rgba(255, 190, 100, .7); animation: sunAcross 5.5s ease-in-out infinite alternate;
+}
+@keyframes sunAcross { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+
+/* ---- 07 · trails of light ----------------------------------------- */
+.art-trails { background: radial-gradient(ellipse at 55% 45%, rgba(var(--aqua-rgb), .14), transparent 62%), radial-gradient(ellipse at 30% 70%, rgba(var(--violet-rgb), .16), transparent 55%), linear-gradient(160deg, var(--card-flat), transparent); }
+.art-trails svg { width: 72%; height: auto; }
+.art-trails path { stroke-dasharray: 360; stroke-dashoffset: 360; animation: trailDraw 4.4s ease-in-out infinite alternate; }
+.art-trails path:nth-of-type(2) { animation-delay: -1.6s; animation-duration: 5.2s; }
+@keyframes trailDraw { 0% { stroke-dashoffset: 360; } 60%, 100% { stroke-dashoffset: 0; } }
+.art-trails circle { transform-box: fill-box; transform-origin: center; animation: orbPulse 1.8s ease-in-out infinite alternate; }
+
+/* ---- 08 · the listening room (wide card) -------------------------- */
+.ex-card:last-child .ex-art { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 34px); }
+.art-sound { background: radial-gradient(ellipse at 35% 50%, rgba(var(--rose-rgb), .16), transparent 58%), radial-gradient(ellipse at 70% 50%, rgba(var(--gold-rgb), .16), transparent 58%), linear-gradient(160deg, var(--card-flat), transparent); }
+.vinyl {
+  position: relative; width: 112px; height: 112px; flex: 0 0 auto; border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, #1b1740 0 2px, #0c0a1f 3px 6px);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 20px 36px -14px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(255, 255, 255, .05);
+  animation: spin 7s linear infinite;
+}
+.vinyl::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: conic-gradient(from 20deg, transparent, rgba(255, 255, 255, .16), transparent 30%, rgba(255, 255, 255, .1), transparent 62%); }
+.vinyl span {
+  position: absolute; inset: 31%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff3c4, #ffd166 40%, #ff6b8b 80%, #a62b58);
+  box-shadow: 0 0 18px rgba(var(--gold-rgb), .4), inset 0 0 0 5px rgba(10, 8, 24, .75), inset 0 0 0 7px rgba(255, 255, 255, .2);
+}
+.vinyl span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #0a0818; }
+.sound-bars { display: flex; align-items: center; gap: 5px; height: 78px; }
+.sound-bars i { width: 5px; height: 100%; border-radius: 6px; background: linear-gradient(to top, var(--rose), var(--gold)); transform-origin: center; animation: barDance 1.1s ease-in-out infinite alternate; }
+.sound-bars i:nth-child(1) { animation-delay: -.1s; } .sound-bars i:nth-child(2) { animation-delay: -.5s; animation-duration: .9s; }
+.sound-bars i:nth-child(3) { animation-delay: -.2s; animation-duration: 1.3s; } .sound-bars i:nth-child(4) { animation-delay: -.7s; }
+.sound-bars i:nth-child(5) { animation-delay: -.35s; animation-duration: .8s; } .sound-bars i:nth-child(6) { animation-delay: -.9s; animation-duration: 1.25s; }
+.sound-bars i:nth-child(7) { animation-delay: -.15s; } .sound-bars i:nth-child(8) { animation-delay: -.6s; animation-duration: .95s; } .sound-bars i:nth-child(9) { animation-delay: -.4s; animation-duration: 1.2s; }
+@keyframes barDance { 0% { transform: scaleY(.22); opacity: .6; } 100% { transform: scaleY(1); opacity: 1; } }
+
+/* --------------------------------------------------------------------------
+   card copy
+   -------------------------------------------------------------------------- */
+.ex-body { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.ex-feature .ex-body { flex: 0 0 auto; padding: 26px 28px 28px; }
+.ex-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ex-num { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--ink-3); padding: 3px 7px; border: 1px solid var(--line); border-radius: 7px; }
+.ex-tag { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.ex-live {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(var(--gold-rgb), .11); border: 1px solid rgba(var(--gold-rgb), .26);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .03em; color: var(--ink); white-space: nowrap; max-width: 100%;
+}
+.trail-swatch { width: 17px; height: 8px; border-radius: 99px; flex: 0 0 auto; box-shadow: 0 0 8px rgba(var(--gold-rgb), .35); }
+.ex-body h3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 520; font-size: clamp(22px, 2.1vw, 27px); line-height: 1.12; letter-spacing: -.02em; }
+.ex-body p { margin: 0 0 16px; font-size: 14px; line-height: 1.62; color: var(--ink-2); }
+.ex-feature .ex-body h3 { font-size: clamp(28px, 3vw, 38px); }
+.ex-feature .ex-body p { font-size: 15px; max-width: 430px; }
+.ex-action {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 0 5px; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 650; color: var(--ink);
+  background-image: linear-gradient(90deg, var(--gold), var(--saffron)); background-repeat: no-repeat;
+  background-size: 0% 1.5px; background-position: 0 100%; transition: color .3s, background-size .4s var(--ease);
+}
+.ex-action svg { width: 16px; height: 16px; color: var(--gold); transition: transform .35s var(--ease); }
+.ex-action:hover { color: var(--gold); background-size: 100% 1.5px; }
+.ex-action:hover svg { transform: translateX(4px); }

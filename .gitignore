@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.idea/
+.vscode/
+
+# Local task brief (not part of the published site)
+Instructions.md
+
+# Node tooling, if anyone adds it later
+node_modules/

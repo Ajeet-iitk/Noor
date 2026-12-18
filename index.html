@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Noor — The Last Light | A cosmic arcade fable</title>
+  <meta name="description" id="metaDesc" content="Noor is a handcrafted browser game: banish the dark with a Bloom of light, wake 12 lost constellations and unravel 12 hidden mysteries.">
+  <meta name="theme-color" id="metaTheme" content="#05060f">
+  <meta property="og:title" content="NOOR — The Last Light">
+  <meta property="og:description" content="A handcrafted cosmic arcade fable. Glide, gather starlight, and Bloom the dark away.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ajeet-iitk.github.io/Noor/screenshots/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://ajeet-iitk.github.io/Noor/">
+  <meta property="og:site_name" content="NOOR — The Last Light">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOOR — The Last Light">
+  <meta name="twitter:description" content="A handcrafted cosmic arcade fable. Glide, gather starlight, and Bloom the dark away.">
+  <meta name="twitter:image" content="https://ajeet-iitk.github.io/Noor/screenshots/og-cover.png">
+  <link rel="canonical" href="https://ajeet-iitk.github.io/Noor/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300..800&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/rhythm.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <link rel="stylesheet" href="css/atlas-raga.css">
+  <link rel="stylesheet" href="css/mysteries-footer.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/game-hud.css">
+  <link rel="stylesheet" href="css/game-modals.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <header class="nav-shell" id="navShell">
+    <nav class="nav glass" aria-label="Primary">
+      <a href="#top" class="brand" id="brand" data-i18n-aria="nav.homeAria" aria-label="Noor — back to top">
+        <span class="brand-sun" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.6 3.6M28.4 28.4L32 32M32 8l-3.6 3.6M11.6 28.4L8 32"/></g></svg>
+        </span>
+        <span class="brand-word">NOOR<small>नूर</small></span>
+      </a>
+      <div class="nav-links">
+        <button class="nav-link nav-link-play" data-action="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="nav.play">Play</span></button>
+        <a href="#explore" data-i18n="nav.explore">Explore</a>
+        <a href="#constellations" data-i18n="nav.atlas">Star Atlas</a>
+        <a href="#raga" data-i18n="nav.raga">Raga Lab</a>
+        <a href="#mysteries" data-i18n="nav.mysteries">Mysteries</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" data-i18n-aria="nav.languageAria" aria-label="Choose language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="hi">हिं</button>
+          <button type="button" data-lang="hing">Hing</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" data-theme-toggle data-i18n-aria="nav.themeAria" aria-label="Switch sky">
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></g></svg>
+        </button>
+        <button class="icon-btn music-btn" id="musicToggle" data-music-toggle data-i18n-aria="nav.soundAria" aria-label="Music and sound" aria-expanded="false">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="btn btn-primary btn-nav" data-action="play"><span data-i18n="nav.play">Play</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer" data-i18n-aria="nav.menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════ SOUND PANEL ══════════════ -->
+  <aside class="sound-panel glass" id="soundPanel" role="dialog" aria-label="Sound controls" data-i18n-aria="sound.panelAria" aria-hidden="true">
+    <div class="sp-head">
+      <div class="sp-eq" id="spEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sp-now">
+        <small data-i18n="sound.kicker">Now playing</small>
+        <strong id="trackName">Raag Noor</strong>
+        <span id="trackSub">A sunrise played on starlight</span>
+      </div>
+    </div>
+    <div class="sp-controls">
+      <button class="sp-btn" id="prevTrack" data-i18n-aria="sound.prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12l10-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button class="sp-btn sp-play" id="playTrack" data-i18n-aria="sound.play" aria-label="Play"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg></button>
+      <button class="sp-btn" id="nextTrack" data-i18n-aria="sound.next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12 5 5.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="sp-sliders">
+      <label><span data-i18n="sound.music">Music</span><input type="range" id="musicVol" min="0" max="1" step="0.01" data-i18n-aria="sound.volumeMusicAria" aria-label="Music volume"><output id="musicVolOut">68</output></label>
+      <label><span data-i18n="sound.sfx">Sound FX</span><input type="range" id="sfxVol" min="0" max="1" step="0.01" data-i18n-aria="sound.volumeSfxAria" aria-label="Sound FX volume"><output id="sfxVolOut">78</output></label>
+    </div>
+    <p class="sp-foot" data-i18n="sound.generated">Synthesized live · zero audio files</p>
+  </aside>
+
+  <!-- ══════════════ MOBILE DRAWER ══════════════ -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-links">
+      <button class="drawer-link" data-action="play"><span class="dnum">01</span><span data-i18n="nav.play">Play</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="drawer-link" href="#explore"><span class="dnum">02</span><span data-i18n="nav.explore">Explore</span></a>
+      <a class="drawer-link" href="#constellations"><span class="dnum">03</span><span data-i18n="nav.atlas">Star Atlas</span></a>
+      <a class="drawer-link" href="#raga"><span class="dnum">04</span><span data-i18n="nav.raga">Raga Lab</span></a>
+      <a class="drawer-link" href="#mysteries"><span class="dnum">05</span><span data-i18n="nav.mysteries">Mysteries</span></a>
+    </div>
+    <div class="drawer-foot">
+      <div class="lang-switch" role="group" aria-label="Choose language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="hi">हिं</button>
+        <button type="button" data-lang="hing">Hinglish</button>
+      </div>
+      <p class="drawer-tag">NOOR · <span data-i18n="hero.eyebrow">A handcrafted cosmic arcade fable</span></p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="top">
+      <canvas id="cosmos" aria-hidden="true"></canvas>
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span><span data-i18n="hero.eyebrow">A handcrafted cosmic arcade fable</span></p>
+          <h1 class="hero-title" data-i18n-html="hero.title">Become the <em>last light</em> in the universe.</h1>
+          <p class="hero-sub" data-i18n="hero.sub">The Hush has swallowed every star...</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-action="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="hero.ctaPlay">Enter the game</span></button>
+            <a class="btn btn-ghost btn-lg" href="#rhythm"><span data-i18n="hero.ctaHow">Learn the rhythm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>12</b><span data-i18n="hero.stat1l">Lost constellations</span></div>
+            <div class="stat"><b>12</b><span data-i18n="hero.stat2l">Hidden mysteries</span></div>
+            <div class="stat"><b>3</b><span data-i18n="hero.stat3l">Voices</span></div>
+          </div>
+          <p class="hero-note"><span aria-hidden="true">✦</span><span data-i18n="hero.note">No downloads · plays on your phone · sound on</span></p>
+        </div>
+
+        <div class="hero-art">
+          <div class="sun-emblem" id="sunEmblem">
+            <div class="emblem-glow" aria-hidden="true"></div>
+            <div class="orbit orbit-a" aria-hidden="true"><i></i></div>
+            <div class="orbit orbit-b" aria-hidden="true"><i></i></div>
+            <svg class="emblem-rings" viewBox="0 0 600 600" aria-hidden="true">
+              <defs>
+                <path id="ringPathA" d="M300,300 m-256,0 a256,256 0 1,1 512,0 a256,256 0 1,1 -512,0"/>
+              </defs>
+              <g class="mandala-rot" id="mandalaPetals"></g>
+              <g class="mandala-static">
+                <circle cx="300" cy="300" r="206" class="ring-line" stroke-dasharray="1 11"/>
+                <circle cx="300" cy="300" r="148" class="ring-line thin"/>
+              </g>
+              <g class="text-ring">
+                <text><textPath href="#ringPathA" startOffset="0">NOOR · THE LAST LIGHT · नूर · आख़िरी रोशनी · NOOR · THE LAST LIGHT · नूर · आख़िरी रोशनी · </textPath></text>
+              </g>
+            </svg>
+            <button class="sun-core" id="sunGate" data-i18n-aria="hero.sunAria" aria-label="The rising sun">
+              <span class="sun-halo" aria-hidden="true"></span>
+              <span class="sun-disc" aria-hidden="true">
+                <span class="sun-face"><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></span>
+              </span>
+            </button>
+            <button class="secret-star" id="secretStar" data-i18n-aria="hero.secretStarAria" aria-label="A quiet shadow"><i></i></button>
+            <div class="chip chip-1 glass"><span class="chip-dot gold"></span><span data-i18n="hero.chip1">12 stars to wake</span></div>
+            <div class="chip chip-2 glass"><span class="chip-dot aqua"></span><span data-i18n="hero.chip2">Music that never repeats</span></div>
+            <div class="chip chip-3 glass"><span class="chip-dot rose"></span><span data-i18n="hero.chip3">3 voices · 1 sky</span></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#rhythm"><span data-i18n="hero.scroll">Scroll to explore</span><span class="scroll-line" aria-hidden="true"><i></i></span></a>
+    </section>
+
+    <!-- ══════════════ MARQUEE ══════════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span data-i18n="marquee.a">You are the light</span><i>✦</i>
+          <span data-i18n="marquee.b">Every shadow is a song waiting to be bloomed</span><i>✧</i>
+          <span data-i18n="marquee.c">Built with zero game engines</span><i>✦</i>
+          <span data-i18n="marquee.d">Your keyboard is also an instrument</span><i>✧</i>
+          <span data-i18n="marquee.e">Argue with the dark, gently</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span data-i18n="marquee.a">You are the light</span><i>✦</i>
+          <span data-i18n="marquee.b">Every shadow is a song waiting to be bloomed</span><i>✧</i>
+          <span data-i18n="marquee.c">Built with zero game engines</span><i>✦</i>
+          <span data-i18n="marquee.d">Your keyboard is also an instrument</span><i>✧</i>
+          <span data-i18n="marquee.e">Argue with the dark, gently</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ RHYTHM / HOW TO PLAY ══════════════ -->
+    <section class="section rhythm" id="rhythm">
+      <div class="container rhythm-grid">
+        <div class="rhythm-copy reveal">
+          <p class="kicker" data-i18n="rhythm.kicker">The Rhythm</p>
+          <h2 class="section-title" data-i18n-html="rhythm.title">Three moves. <em>One cosmos.</em></h2>
+          <p class="section-desc" data-i18n="rhythm.desc">No tutorial longer than a cup of chai.</p>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01</span>
+              <div><h3 data-i18n="rhythm.step1t">Glide</h3><p data-i18n="rhythm.step1d">Move with your mouse...</p></div>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <div><h3 data-i18n="rhythm.step2t">Gather</h3><p data-i18n="rhythm.step2d">Soak up Kiran motes...</p></div>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <div><h3 data-i18n="rhythm.step3t">Bloom</h3><p data-i18n="rhythm.step3d">Press Space, click...</p></div>
+            </article>
+          </div>
+          <p class="pro-tip" data-i18n-html="rhythm.tip">Pro tip...</p>
+          <div class="rhythm-cta">
+            <button class="btn btn-primary" data-action="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="rhythm.cta">Play now</span></button>
+            <div class="pills"><span class="pill" data-i18n="rhythm.pill1">No install</span><span class="pill" data-i18n="rhythm.pill2">60 fps canvas</span><span class="pill" data-i18n="rhythm.pill3">Mobile ready</span></div>
+          </div>
+        </div>
+        <div class="rhythm-visual reveal">
+          <figure class="game-frame">
+            <div class="frame-top"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-chip">NOOR · LIVE RUN</span><span class="frame-rec"><i></i>REC</span></div>
+            <div class="frame-shot">
+              <img src="screenshots/gameplay.webp" alt="A live Noor run: a glowing spark blooms an expanding ring of light around shadow creatures, with motes of starlight drifting nearby." data-i18n-alt="rhythm.shotAlt" loading="lazy" width="1280" height="720">
+            </div>
+            <figcaption><span class="rec-dot"></span><span data-i18n="rhythm.frameCaption">A live run, somewhere between chaos and choreography.</span></figcaption>
+          </figure>
+          <div class="controls-card glass">
+            <div class="ctrl-row"><span class="kbd">W A S D</span><span data-i18n="rhythm.controls1">Move: Mouse · WASD · Touch</span></div>
+            <div class="ctrl-row"><span class="kbd kbd-lg">SPACE</span><span data-i18n="rhythm.controls2">Bloom: Click · Space · Orb</span></div>
+            <div class="ctrl-row"><span class="kbd">ESC</span><span data-i18n="rhythm.controls3">Pause: Esc or P</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ EXPLORE (THE OBSERVATORY) ══════════════ -->
+    <section class="section explore" id="explore">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="explore.kicker">The Observatory</p>
+          <h2 class="section-title" data-i18n-html="explore.title">Explore the universe <em>(it’s small, but it glows).</em></h2>
+          <p class="section-desc" data-i18n="explore.desc">Eight rooms, one sky...</p>
+        </header>
+        <div class="explore-grid">
+          <article class="ex-card ex-feature reveal" data-tilt>
+            <div class="ex-art art-game" aria-hidden="true">
+              <div class="mini-arena">
+                <span class="ma-star s1"></span><span class="ma-star s2"></span><span class="ma-star s3"></span><span class="ma-star s4"></span>
+                <span class="ma-ring r1"></span><span class="ma-ring r2"></span><span class="ma-ring r3"></span>
+                <span class="ma-orb"></span>
+                <span class="ma-mote m1"></span><span class="ma-mote m2"></span><span class="ma-mote m3"></span><span class="ma-mote m4"></span>
+                <span class="ma-shadow sh1"><i></i><i></i></span>
+                <span class="ma-shadow sh2"><i></i><i></i></span>
+                <span class="ma-shadow sh3"><i></i><i></i></span>
+                <span class="ma-bloom-text">RESONANCE</span>
+              </div>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">01</span><span class="ex-tag" data-i18n="explore.game.tag">The game</span></div>
+              <h3 data-i18n="explore.game.title">The Endless Night</h3>
+              <p data-i18n="explore.game.desc">A cosmic survival arcade...</p>
+              <button class="ex-action" data-explore-action="play"><span data-i18n="explore.game.action">Play the game</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-atlas" aria-hidden="true">
+              <svg viewBox="0 0 220 110">
+                <g class="art-const-lines" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M28 72 L58 48 L92 56 L118 30 L146 40 L170 20"/><path d="M146 40 L158 66 L190 72"/></g>
+                <g class="art-const-stars" fill="currentColor"><circle cx="28" cy="72" r="3.2"/><circle cx="58" cy="48" r="4.4"/><circle cx="92" cy="56" r="2.6"/><circle cx="118" cy="30" r="4"/><circle cx="146" cy="40" r="3"/><circle cx="170" cy="20" r="4.6"/><circle cx="158" cy="66" r="2.4"/><circle cx="190" cy="72" r="3.2"/></g>
+              </svg>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">02</span><span class="ex-tag" data-i18n="explore.atlas.tag">12 constellations</span></div>
+              <h3 data-i18n="explore.atlas.title">The Star Atlas</h3>
+              <p data-i18n="explore.atlas.desc">Twelve lost constellations...</p>
+              <button class="ex-action" data-explore-action="atlas"><span data-i18n="explore.atlas.action">Open the atlas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-raga" aria-hidden="true">
+              <svg viewBox="0 0 220 110">
+                <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path class="art-raga-path" d="M30 78 Q 58 16 86 54 T 142 44 T 190 34"/></g>
+                <g class="art-raga-dots" fill="currentColor"><circle cx="30" cy="78" r="4"/><circle cx="58" cy="38" r="3"/><circle cx="86" cy="54" r="4.6"/><circle cx="114" cy="48" r="3"/><circle cx="142" cy="44" r="4"/><circle cx="166" cy="38" r="3"/><circle cx="190" cy="34" r="4.6"/></g>
+              </svg>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">03</span><span class="ex-tag" data-i18n="explore.raga.tag">Playable synth</span></div>
+              <h3 data-i18n="explore.raga.title">Raga Lab</h3>
+              <p data-i18n="explore.raga.desc">Seven swaras arranged in a circle...</p>
+              <button class="ex-action" data-explore-action="raga"><span data-i18n="explore.raga.action">Make music</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-secrets" aria-hidden="true">
+              <div class="env"><span class="env-flap"></span><span class="env-seal">?</span><span class="env-shadow"></span></div>
+              <span class="art-count">12</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">04</span><span class="ex-tag" data-i18n="explore.secrets.tag">12 mysteries</span></div>
+              <h3 data-i18n="explore.secrets.title">Secret Chamber</h3>
+              <p data-i18n="explore.secrets.desc">Riddles hidden in plain sight...</p>
+              <button class="ex-action" data-explore-action="secrets"><span data-i18n="explore.secrets.action">See the riddles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-lang" aria-hidden="true">
+              <span class="lang-bubble b1">A</span><span class="lang-bubble b2">अ</span><span class="lang-bubble b3">XD</span><span class="lang-arrow">⇄</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">05</span><span class="ex-tag" data-i18n="explore.lang.tag">EN · हिं · Hinglish</span><span class="ex-live" id="exploreLangNow">EN</span></div>
+              <h3 data-i18n="explore.lang.title">Three Tongues</h3>
+              <p data-i18n="explore.lang.desc">Switch between English, Hindi and Gen-Z Hinglish...</p>
+              <button class="ex-action" data-explore-action="lang"><span data-i18n="explore.lang.action">Cycle language</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-theme" aria-hidden="true">
+              <div class="duality"><span class="d-half d-night"><i></i><i></i><i></i><i></i></span><span class="d-half d-day"><b></b></span><span class="d-sun"></span></div>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">06</span><span class="ex-tag" data-i18n="explore.theme.tag">Day / Night</span><span class="ex-live" id="exploreThemeNow">Night</span></div>
+              <h3 data-i18n="explore.theme.title">Duality</h3>
+              <p data-i18n="explore.theme.desc">Flip the whole universe from midnight indigo...</p>
+              <button class="ex-action" data-explore-action="theme"><span data-i18n="explore.theme.action">Toggle the sky</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-trails" aria-hidden="true">
+              <svg viewBox="0 0 220 110">
+                <defs>
+                  <linearGradient id="trailGrad1" x1="0" x2="1"><stop offset="0" stop-color="#5ffbf1"/><stop offset=".35" stop-color="#59f7a6"/><stop offset=".7" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient>
+                  <linearGradient id="trailGrad2" x1="0" x2="1"><stop offset="0" stop-color="#8a6cff"/><stop offset=".5" stop-color="#c6b8ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+                </defs>
+                <path d="M14 80 C 50 10, 84 100, 122 48 S 180 20, 208 54" fill="none" stroke="url(#trailGrad1)" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+                <path d="M18 92 C 60 40, 92 108, 136 72 S 184 50, 208 76" fill="none" stroke="url(#trailGrad2)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                <circle cx="206" cy="53" r="8" fill="#fff3c4"/><circle cx="206" cy="53" r="18" fill="#ffd166" opacity=".25"/>
+              </svg>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">07</span><span class="ex-tag" data-i18n="explore.trails.tag">Unlockables</span><span class="ex-live"><i class="trail-swatch" id="exploreTrailSwatch"></i><span id="exploreTrailNow">Ember</span></span></div>
+              <h3 data-i18n="explore.trails.title">Trails of Light</h3>
+              <p data-i18n="explore.trails.desc">Earn cosmic ribbons that follow your spark...</p>
+              <button class="ex-action" data-explore-action="trails"><span data-i18n="explore.trails.action">Cycle active trail</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+
+          <article class="ex-card reveal" data-tilt>
+            <div class="ex-art art-sound" aria-hidden="true">
+              <div class="vinyl"><span></span></div>
+              <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta"><span class="ex-num">08</span><span class="ex-tag" data-i18n="explore.sound.tag">Generative music</span></div>
+              <h3 data-i18n="explore.sound.title">The Listening Room</h3>
+              <p data-i18n="explore.sound.desc">Three endlessly unfolding soundscapes...</p>
+              <button class="ex-action" data-explore-action="sound"><span data-i18n="explore.sound.action">Open sound panel</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ STAR ATLAS ══════════════ -->
+    <section class="section atlas" id="constellations">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="atlas.kicker">The Star Atlas</p>
+          <h2 class="section-title" data-i18n-html="atlas.title">Twelve constellations. <em>Twelve pieces of you.</em></h2>
+          <p class="section-desc" data-i18n="atlas.desc">Every run adds your score to a shared pool of Cosmic Light.</p>
+        </header>
+        <div class="atlas-meter glass reveal">
+          <div class="meter-top">
+            <div class="meter-total"><small data-i18n="atlas.progressLabel">Cosmic Light</small><strong id="atlasTotal">0</strong><span>/ 21,000</span></div>
+            <div class="meter-count" id="atlasCount">0 / 12</div>
+          </div>
+          <div class="meter-bar" role="progressbar" data-i18n-aria="atlas.barAria" aria-label="Atlas progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="atlasBar"><i id="atlasFill"></i></div>
+          <div class="meter-next"><span data-i18n="atlas.next">Next star</span><strong id="atlasNext">Bindu · 400</strong></div>
+        </div>
+        <div class="const-grid" id="constellationGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ RAGA LAB ══════════════ -->
+    <section class="section raga" id="raga">
+      <div class="container raga-grid">
+        <div class="raga-copy reveal">
+          <p class="kicker" data-i18n="raga.kicker">Raga Lab</p>
+          <h2 class="section-title" data-i18n-html="raga.title">The universe sounds better <em>in your hands.</em></h2>
+          <p class="section-desc" data-i18n="raga.desc">Seven swaras, one cosmic scale...</p>
+          <div class="raga-controls">
+            <button class="btn btn-primary btn-sm" id="ragaPlayBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="raga.play">Play my raag</span></button>
+            <button class="btn btn-ghost btn-sm" id="ragaAutoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2.2 10L12 7h3l2.8 10L20 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="raga.auto">Surprise me</span></button>
+            <button class="btn btn-quiet btn-sm" id="ragaClearBtn"><span data-i18n="raga.clear">Clear melody</span></button>
+          </div>
+          <p class="raga-status" id="ragaStatus">Tap a swara to begin your first raag…</p>
+          <p class="raga-hint"><span aria-hidden="true">♫</span> <span data-i18n="raga.hint">Keys 1–7 also play. Headphones recommended.</span></p>
+        </div>
+        <div class="raga-stage-wrap reveal">
+          <div class="raga-stage" id="ragaStage" role="group" data-i18n-aria="raga.stageAria" aria-label="Seven swaras arranged in a circle">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <svg class="raga-lines" id="ragaLines" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="ragaStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset=".5" stop-color="#ff6b8b"/><stop offset="1" stop-color="#6ee7d8"/></linearGradient>
+              </defs>
+              <polyline id="ragaPoly" points="" fill="none" stroke="url(#ragaStroke)" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="ragaDots"></g>
+            </svg>
+            <div class="stage-center" aria-hidden="true"><span class="stage-om">ॐ</span><small>NOOR SCALE</small></div>
+            <div id="ragaPads"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SECRET CHAMBER ══════════════ -->
+    <section class="section mysteries" id="mysteries">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="myst.kicker">Secret Chamber</p>
+          <h2 class="section-title" data-i18n-html="myst.title">Twelve doors with no handles.</h2>
+          <p class="section-desc" data-i18n="myst.desc">Secrets live in the sky, in the game, in the footer...</p>
+        </header>
+        <div class="myst-meter reveal">
+          <span id="mystProgress">0 of 12 unraveled</span>
+          <div class="myst-meter-bar"><i id="mystFill"></i></div>
+        </div>
+        <div class="myst-grid" id="secretGrid"></div>
+        <p class="myst-note reveal"><span aria-hidden="true">✦</span><span data-i18n="myst.note">Psst — some secrets can only be opened while the game is running.</span></p>
+      </div>
+    </section>
+
+    <!-- ══════════════ FINAL CTA ══════════════ -->
+    <section class="final-cta">
+      <div class="final-orbit" aria-hidden="true"></div>
+      <div class="container final-inner reveal">
+        <p class="kicker" data-i18n="cta.kicker">One spark is enough</p>
+        <h2 class="final-title" data-i18n-html="cta.title">The dark is waiting. <em>Be the light.</em></h2>
+        <button class="btn btn-primary btn-xl" data-action="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="cta.button">Enter the game</span></button>
+        <p class="final-note" data-i18n="cta.note">Free forever · 2-minute runs · No account</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><span class="brand-sun" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.6 3.6M28.4 28.4L32 32M32 8l-3.6 3.6M11.6 28.4L8 32"/></g></svg></span><span class="brand-word">NOOR<small>नूर</small></span></a>
+        <p data-i18n="footer.tagline">A small, luminous corner of the internet...</p>
+        <button class="footer-diya" id="footerDiya" data-i18n-aria="footer.diyaAria" aria-label="A small diya">
+          <svg viewBox="0 0 96 76" aria-hidden="true">
+            <ellipse cx="48" cy="66" rx="34" ry="6" fill="rgba(0,0,0,.28)"/>
+            <path d="M16 48 Q 20 65 48 67 Q 76 65 80 48 Q 64 54 48 54 Q 32 54 16 48Z" fill="#c9773a"/>
+            <path d="M16 48 Q 48 58 80 48 Q 48 52 16 48Z" fill="#ffcf7a"/>
+            <path class="diya-flame" d="M48 44 C 38 36 42 22 48 8 C 54 20 60 30 56 38 C 54 42 51 44 48 44Z" fill="#ffcf5c"/>
+            <path class="diya-flame inner" d="M48 42 C 44 37 46 28 48 20 C 51 27 54 33 52 38 C 51 41 49 42 48 42Z" fill="#fff6d8"/>
+            <ellipse cx="48" cy="56" rx="22" ry="4" fill="rgba(255,207,122,.25)"/>
+          </svg>
+        </button>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.wander">Wander</h4>
+        <button data-action="play"><span data-i18n="footer.play">Play</span></button>
+        <a href="#constellations" data-i18n="footer.atlas">Star Atlas</a>
+        <a href="#raga" data-i18n="footer.raga">Raga Lab</a>
+        <a href="#mysteries" data-i18n="footer.mysteries">Mysteries</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.elsewhere">Elsewhere</h4>
+        <a href="https://github.com/Ajeet-iitk/Noor" target="_blank" rel="noopener" data-i18n="footer.github">View source</a>
+        <button type="button" class="footer-lang-btn" data-explore-action="lang">English · हिंदी · Hinglish</button>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span data-i18n="footer.madeBy">Crafted under the stars by Ajeet</span>
+      <button id="versionBtn" class="version-btn" data-i18n-aria="footer.versionAria" aria-label="Version — knock three times">v1.0.0 · The First Light</button>
+      <span class="footer-rights" data-i18n="footer.rights">No pixels were wasted.</span>
+    </div>
+  </footer>
+
+  <!-- ══════════════ DIYA / CHAI MODAL ══════════════ -->
+  <div class="modal-layer" id="diyaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="diyaTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card diya-card">
+      <button class="modal-x" data-close aria-label="Close">×</button>
+      <div class="diya-scene">
+        <div class="diya-halo" aria-hidden="true"></div>
+        <svg class="diya-svg" viewBox="0 0 320 260" aria-hidden="true">
+          <defs>
+            <radialGradient id="diyaBowl" cx="50%" cy="22%" r="80%"><stop offset="0" stop-color="#ffe0a3"/><stop offset=".45" stop-color="#d98543"/><stop offset="1" stop-color="#8f4520"/></radialGradient>
+            <radialGradient id="diyaFlameG" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#ffe27a"/><stop offset=".8" stop-color="#ff9f3d"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="160" cy="224" rx="118" ry="16" fill="rgba(0,0,0,.35)"/>
+          <g class="big-flame">
+            <path d="M160 160 C 120 130 136 76 160 26 C 184 72 206 104 194 134 C 186 152 172 160 160 160Z" fill="url(#diyaFlameG)"/>
+            <path d="M160 152 C 142 134 150 100 160 72 C 171 98 182 122 177 138 C 173 148 166 152 160 152Z" fill="#fffbe9"/>
+          </g>
+          <ellipse cx="160" cy="150" rx="14" ry="6" fill="#3a1608"/>
+          <path d="M48 158 Q 58 214 160 222 Q 262 214 272 158 Q 222 180 160 180 Q 98 180 48 158Z" fill="url(#diyaBowl)"/>
+          <path d="M48 158 Q 160 190 272 158 Q 160 170 48 158Z" fill="#ffe6b0" opacity=".8"/>
+          <path d="M76 190 Q 160 216 244 190" fill="none" stroke="#ffcf7a" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        </svg>
+        <button class="chai-cup" id="chaiCup" data-i18n-aria="diya.chaiAria" aria-label="A steaming cup of chai">
+          <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <ellipse cx="58" cy="98" rx="40" ry="7" fill="rgba(0,0,0,.3)"/>
+            <path d="M96 46 q 24 2 20 22 q -4 16 -24 14" fill="none" stroke="#f3e3cc" stroke-width="7" stroke-linecap="round"/>
+            <path d="M22 38 H 94 L 88 88 Q 84 98 72 98 H 44 Q 32 98 28 88 Z" fill="#f6ead6"/>
+            <path d="M25 52 H 91 L 89 66 H 27 Z" fill="#d06b3c" opacity=".9"/>
+            <ellipse cx="58" cy="38" rx="36" ry="9" fill="#7a3f22"/>
+            <ellipse cx="58" cy="37" rx="31" ry="6.5" fill="#b26a3e"/>
+            <path d="M48 37 q 10 -5 22 0" fill="none" stroke="#f4d6b0" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+          </svg>
+          <span class="chai-label" data-i18n="diya.chaiLabel">Chai</span>
+        </button>
+      </div>
+      <p class="kicker" data-i18n="diya.kicker">A secret in the footer</p>
+      <h3 id="diyaTitle" data-i18n="diya.title">A small lamp against a very large dark.</h3>
+      <p class="modal-body" data-i18n="diya.body">You found the diya...</p>
+      <blockquote class="diya-quote" id="diyaQuote">The flame leans toward you, as if listening.</blockquote>
+      <button class="btn btn-ghost" data-close><span data-i18n="diya.close">Keep the lamp burning</span></button>
+    </div>
+  </div>
+
+  <!-- ══════════════ ARCHIVIST MODAL ══════════════ -->
+  <div class="modal-layer" id="archivistModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card arch-card">
+      <button class="modal-x" data-close aria-label="Close">×</button>
+      <p class="kicker" data-i18n="arch.kicker">The room behind the room</p>
+      <h3 id="archTitle" data-i18n="arch.title">The Archivist looks up from a very old ledger.</h3>
+      <p class="modal-body" data-i18n="arch.body">Ah. You knocked three times...</p>
+      <div class="arch-stats">
+        <div><small data-i18n="arch.runs">Runs survived</small><strong id="archRuns">0</strong></div>
+        <div><small data-i18n="arch.light">Cosmic Light</small><strong id="archLight">0</strong></div>
+        <div><small data-i18n="arch.best">Best journey</small><strong id="archBest">0</strong></div>
+        <div><small data-i18n="arch.secrets">Mysteries unraveled</small><strong id="archSecrets">0 / 12</strong></div>
+        <div><small data-i18n="arch.const">Constellations awake</small><strong id="archConst">0 / 12</strong></div>
+      </div>
+      <blockquote class="arch-quote" data-i18n="arch.quote">“A game is just a small universe that agrees to be held.”</blockquote>
+      <p class="arch-credits" data-i18n="arch.credits">Built with vanilla HTML, CSS, Canvas, Web Audio and zero game engines.</p>
+      <button class="btn btn-ghost" data-close><span data-i18n="arch.close">Back to the stars</span></button>
+    </div>
+  </div>
+
+  <!-- ══════════════ GAME OVERLAY ══════════════ -->
+  <div class="game-screen" id="gameScreen" aria-hidden="true">
+    <canvas id="gameCanvas"></canvas>
+    <div class="game-hud" id="gameHud">
+      <div class="hud-top">
+        <div class="hud-left">
+          <button class="hud-pause" id="gamePauseBtn" data-i18n-aria="game.pauseAria" aria-label="Pause run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+          <div class="flames" id="flames" aria-hidden="true"></div>
+          <span class="zen-badge" id="zenBadge" data-i18n="game.zenBadge">ZEN GARDEN</span>
+        </div>
+        <div class="hud-score">
+          <span class="hud-label" data-i18n="game.score">LIGHT</span>
+          <strong id="scoreValue">0</strong>
+          <div class="combo-chip" id="comboChip"><span>×1.0</span><i id="comboBar"></i></div>
+        </div>
+        <div class="hud-right">
+          <div class="chapter-chip"><small data-i18n="game.chapterLabel">Chapter</small><span class="chapter-roman" id="chapterNum">I</span><span class="chapter-name" id="chapterName">First Light</span></div>
+        </div>
+      </div>
+      <div class="hud-next">
+        <span class="next-label" data-i18n="game.next">Next star</span>
+        <div class="next-main"><strong id="nextConstName">Bindu</strong><div class="next-track"><i id="nextConstBar"></i></div><span id="nextConstTxt">0 / 400</span></div>
+      </div>
+      <div class="boss-bar" id="bossBar">
+        <div class="boss-top"><span class="boss-name" id="bossName" data-i18n="game.boss">Hush Titan</span><span id="bossHp">6 / 6</span></div>
+        <div class="boss-track"><i id="bossFill"></i></div>
+      </div>
+      <div class="chapter-banner" id="chapterBanner" aria-live="polite">
+        <span class="banner-kicker" id="bannerKicker"></span>
+        <strong class="banner-title" id="bannerTitle"></strong>
+      </div>
+      <div class="hud-bottom">
+        <div class="prana-wrap">
+          <div class="prana-top"><span data-i18n="game.prana">PRANA</span><span id="pranaPct">100</span></div>
+          <div class="prana-track"><i id="pranaFill"></i></div>
+        </div>
+        <p class="hud-hint" id="gameHint">Move — Mouse / WASD · Bloom — Click / Space · Pause — Esc</p>
+        <button class="bloom-btn" id="bloomBtn"><span class="bloom-ring" aria-hidden="true"></span><span class="bloom-label" data-i18n="game.bloom">BLOOM</span><kbd data-i18n="game.bloomKey">Space</kbd></button>
+      </div>
+    </div>
+
+    <div class="game-modal" id="pauseModal" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="gm-card glass-strong">
+        <p class="kicker" data-i18n="pause.kicker">Paused</p>
+        <h2 id="pauseTitle" data-i18n-html="pause.title">Even light takes <em>a breath.</em></h2>
+        <p class="gm-sub" data-i18n="pause.controls">Mouse / WASD to move...</p>
+        <div class="gm-actions">
+          <button class="btn btn-primary" id="resumeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><span data-i18n="pause.resume">Resume</span></button>
+          <button class="btn btn-ghost" id="restartBtn"><span data-i18n="pause.restart">Restart run</span></button>
+          <button class="btn btn-quiet" id="leaveBtn"><span data-i18n="pause.leave">Leave to cosmos</span></button>
+        </div>
+        <div class="gm-grid">
+          <div class="gm-block">
+            <h4><span data-i18n="pause.trailLabel">Trail of light</span><small data-i18n="pause.trailHint">Unlocked by secrets and stars.</small></h4>
+            <div class="trail-picker" id="pauseTrails"></div>
+          </div>
+          <div class="gm-block gm-sound">
+            <label><span data-i18n="pause.music">Music</span><input type="range" id="pauseMusicVol" min="0" max="1" step="0.01" aria-label="Music volume"></label>
+            <label><span data-i18n="pause.sfx">Sound FX</span><input type="range" id="pauseSfxVol" min="0" max="1" step="0.01" aria-label="Sound FX volume"></label>
+          </div>
+          <div class="gm-block zen-block" id="zenBlock">
+            <div class="zen-row">
+              <div><h4 data-i18n="pause.zenLabel">Zen Garden</h4><p data-i18n="pause.zenDesc">No shadows, no damage...</p><small data-i18n="pause.zenNote">Applies to your next run.</small></div>
+              <button class="switch" id="zenSwitch" role="switch" aria-checked="false" aria-label="Zen Garden"><i></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="overModal" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+      <div class="gm-card over-card glass-strong">
+        <p class="kicker" data-i18n="over.kicker">The run ends. The light stays.</p>
+        <h2 id="overTitle" data-i18n-html="over.title">The light <em>remembers you.</em></h2>
+        <div class="over-score-row"><strong id="overScore">0</strong><span data-i18n="over.scoreLabel">Light gathered</span><span class="new-best" id="overBest" data-i18n="over.best">NEW BEST</span></div>
+        <div class="over-stats">
+          <div><small data-i18n="over.motes">Motes gathered</small><b id="overMotes">0</b></div>
+          <div><small data-i18n="over.banished">Shadows banished</small><b id="overBanished">0</b></div>
+          <div><small data-i18n="over.combo">Longest resonance</small><b id="overCombo">0</b></div>
+          <div><small data-i18n="over.time">Time in the dark</small><b id="overTime">0:00</b></div>
+        </div>
+        <div class="over-unlocked">
+          <h4 data-i18n="over.unlocked">Constellations awakened</h4>
+          <div class="over-const-strip" id="overUnlocked"></div>
+          <p class="over-next" id="overNext"></p>
+        </div>
+        <div class="gm-actions">
+          <button class="btn btn-primary" id="riseAgainBtn"><span data-i18n="over.rise">Rise again</span></button>
+          <button class="btn btn-ghost" id="overHomeBtn"><span data-i18n="over.home">Return to cosmos</span></button>
+          <button class="btn btn-quiet" id="shareBtn"><span data-i18n="over.share">Copy result</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SECRET REVEAL + TOASTS ══════════════ -->
+  <div class="secret-reveal" id="secretReveal" role="status" aria-live="assertive">
+    <div class="sr-halo" aria-hidden="true"></div>
+    <span class="sr-glyph" id="srGlyph">✦</span>
+    <p class="kicker" id="srKicker" data-i18n="secret.kicker">Mystery unraveled</p>
+    <h3 id="srTitle"></h3>
+    <p id="srDesc"></p>
+    <span class="sr-tap" data-i18n="secret.tap">Tap to keep glowing</span>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/game-render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+/* ==========================================================================
+   NOOR · responsive.css — languages, breakpoints, reduced motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hindi typography (Devanagari display + text faces)
+   -------------------------------------------------------------------------- */
+html[data-lang='hi'] body { font-family: 'Tiro Devanagari Hindi', 'Outfit', sans-serif; line-height: 1.78; }
+html[data-lang='hi'] .hero-title,
+html[data-lang='hi'] .section-title,
+html[data-lang='hi'] .final-title,
+html[data-lang='hi'] .gm-card h2,
+html[data-lang='hi'] .modal-card h3,
+html[data-lang='hi'] .ex-body h3,
+html[data-lang='hi'] .step h3,
+html[data-lang='hi'] .const-name,
+html[data-lang='hi'] .myst-title,
+html[data-lang='hi'] .sp-now strong,
+html[data-lang='hi'] .drawer-link,
+html[data-lang='hi'] .brand-word,
+html[data-lang='hi'] .stat b,
+html[data-lang='hi'] .over-score-row strong,
+html[data-lang='hi'] .banner-title,
+html[data-lang='hi'] .sr-glyph,
+html[data-lang='hi'] #srTitle {
+  font-family: 'Rozha One', 'Tiro Devanagari Hindi', 'Fraunces', serif;
+  font-weight: 400; letter-spacing: 0;
+}
+html[data-lang='hi'] .hero-title em, html[data-lang='hi'] .section-title em, html[data-lang='hi'] .final-title em, html[data-lang='hi'] .gm-card h2 em { font-style: normal; font-weight: 400; }
+html[data-lang='hi'] .hero-title { line-height: 1.24; font-size: clamp(40px, 5.5vw, 82px); }
+html[data-lang='hi'] .section-title { line-height: 1.28; font-size: clamp(31px, 4.2vw, 55px); margin-bottom: 14px; }
+html[data-lang='hi'] .final-title { line-height: 1.25; font-size: clamp(38px, 5.8vw, 78px); }
+html[data-lang='hi'] .gm-card h2 { line-height: 1.3; }
+html[data-lang='hi'] .kicker, html[data-lang='hi'] .eyebrow, html[data-lang='hi'] .ex-tag, html[data-lang='hi'] .nav-links a,
+html[data-lang='hi'] .btn, html[data-lang='hi'] .stat span, html[data-lang='hi'] .hud-label, html[data-lang='hi'] .next-label { letter-spacing: .04em; }
+html[data-lang='hi'] .hero-sub, html[data-lang='hi'] .section-desc, html[data-lang='hi'] .step p, html[data-lang='hi'] .ex-body p { line-height: 1.9; }
+html[data-lang='hi'] .brand-word { font-size: 22px; }
+html[data-lang='hi'] .brand-word small { font-family: 'Tiro Devanagari Hindi', serif; letter-spacing: 0; }
+html[data-lang='hi'] .brand-word { letter-spacing: 0; }
+html[data-lang='hi'] .stat b, html[data-lang='hi'] .meter-total strong, html[data-lang='hi'] .over-score-row strong, html[data-lang='hi'] .step-num { line-height: 1.15; }
+
+/* --------------------------------------------------------------------------
+   ≤ 1120px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .nav-links a, .nav-link { padding: 8px 11px; font-size: 13px; }
+  .nav-tools { gap: 6px; }
+  .const-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .raga-stage { width: min(100%, 480px); }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 1024px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-feature { grid-column: span 2; grid-row: auto; min-height: 0; }
+  .ex-feature .ex-art { flex: 0 0 auto; height: 300px; min-height: 0; }
+  .ex-card { min-height: 340px; }
+  .ex-card:last-child { grid-column: span 2; }
+  .chip-2 { left: -3%; }
+  .controls-card { transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 980px
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .btn-nav { display: none; }
+  .nav-tools { margin-left: auto; }
+
+  .hero { min-height: auto; padding: 122px 0 68px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 34px; }
+  .hero-copy { max-width: 680px; }
+  .hero-title { font-size: clamp(48px, 8.4vw, 82px); }
+  .hero-art { order: 2; }
+  .sun-emblem { width: min(72vw, 450px); margin: 0 auto; }
+  .scroll-cue { display: none; }
+  .hero-wash { background: linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
+  html[data-theme='day'] .hero-wash { background: linear-gradient(180deg, transparent 58%, var(--bg) 100%); }
+
+  .rhythm-grid, .raga-grid { grid-template-columns: 1fr; gap: 42px; }
+  .rhythm-visual { width: 100%; max-width: 660px; margin: 0 auto; }
+  .game-frame { transform: none; }
+  .raga-copy { max-width: 640px; }
+  .raga-stage-wrap { width: 100%; }
+  .raga-stage { width: min(100%, 500px); }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .final-orbit { width: min(760px, 130vw); }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 860px
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .const-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .myst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gm-card { width: min(100%, 620px); }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 760px
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .container { width: calc(100% - 36px); }
+  .section { padding: 82px 0; }
+  .section-head { margin-bottom: 32px; }
+  .kicker { font-size: 10.5px; letter-spacing: .18em; }
+
+  /* explore collapses to a single column */
+  .explore-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ex-feature, .ex-card:last-child { grid-column: auto; }
+  .ex-card { min-height: 0; }
+  .ex-art { height: 162px; }
+  .ex-feature .ex-art { flex: 0 0 auto; height: 228px; padding: 20px 14px; }
+  .ex-card:last-child .ex-art { height: 162px; gap: 24px; }
+  .vinyl { width: 96px; height: 96px; }
+  .sound-bars { height: 64px; }
+  .ex-feature .ex-body { padding: 22px 20px 22px; }
+  .ex-body { padding: 18px 18px 20px; }
+  .ex-feature .ex-body h3 { font-size: 29px; }
+
+  .const-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .const-card { min-height: 0; padding: 15px 14px 13px; border-radius: 20px; }
+  .const-sigil { height: 96px; }
+  .const-name { font-size: 19px; }
+  .const-lore { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .const-req { font-size: 11px; }
+  .const-state { font-size: 8.5px; padding: 3px 7px; }
+  .atlas-meter { padding: 18px 16px; border-radius: 22px; margin-bottom: 20px; }
+
+  .raga-stage { width: min(100%, 430px); }
+  .myst-grid { grid-template-columns: 1fr; }
+  .myst-card { min-height: 0; }
+  .myst-meter { gap: 10px; font-size: 10px; }
+  .myst-note { margin-top: 20px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; padding-bottom: 34px; }
+  .footer-brand { grid-column: auto; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 11px; }
+
+  /* overlays */
+  .modal-layer { padding: 12px; }
+  .modal-card { padding: 26px 20px 24px; border-radius: 24px; }
+  .secret-reveal { padding: 24px 18px 18px; border-radius: 24px; }
+
+  /* game HUD compaction */
+  .game-hud { padding: 12px 13px 14px; }
+  .hud-pause { width: 38px; height: 38px; }
+  .hud-pause svg { width: 16px; height: 16px; }
+  .flames { padding: 6px 8px; gap: 3px; }
+  .flame { width: 16px; height: 16px; }
+  .zen-badge { padding: 6px 8px; font-size: 8.5px; letter-spacing: .1em; }
+  .chapter-chip { padding: 7px 10px; gap: 6px; font-size: 11px; }
+  .chapter-name { display: none; }
+  .hud-hint { display: none; }
+  .hud-next { margin-top: 8px; padding: 6px 11px; gap: 8px; max-width: 92vw; }
+  .next-label { font-size: 8px; letter-spacing: .1em; }
+  .next-main strong { font-size: 13px; }
+  .bloom-btn { width: 78px; }
+  .bloom-btn kbd { display: none; }
+  .boss-bar { top: 104px; width: 84vw; }
+  .chapter-banner { top: 23%; padding: 10px 16px; }
+  .game-modal { padding: 12px; }
+  .gm-card { padding: 22px 17px; border-radius: 26px; }
+  .gm-grid { grid-template-columns: 1fr; }
+  .gm-grid .gm-block.gm-sound { grid-column: auto; }
+  .over-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .over-unlocked { padding: 12px 10px; }
+  body.game-open .toast-stack { top: 148px; }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 640px
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .nav-shell { padding: 10px 10px 0; }
+  .nav { min-height: 58px; padding: 7px 8px 7px 14px; gap: 8px; }
+  .brand { gap: 7px; }
+  .brand-sun { width: 27px; height: 27px; }
+  .brand-word { font-size: 18px; letter-spacing: .1em; gap: 4px; }
+  .brand-word small { font-size: 11px; }
+  .nav-tools { gap: 5px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .lang-switch { padding: 2px; }
+  .lang-switch button { min-width: 29px; padding: 5px 6px; font-size: 10.5px; }
+  .menu-btn span { width: 14px; }
+
+  .sound-panel { top: 74px; right: 10px; }
+
+  .hero { padding: 104px 0 56px; }
+  .eyebrow { margin-bottom: 16px; font-size: 10px; }
+  .hero-title { font-size: clamp(40px, 12vw, 58px); margin-bottom: 16px; }
+  .hero-sub { font-size: 15.5px; margin-bottom: 24px; }
+  .hero-cta { gap: 9px; margin-bottom: 26px; }
+  .hero-cta .btn { flex: 1 1 auto; padding: 14px 18px; font-size: 14.5px; }
+  .hero-stats { gap: 16px 22px; margin-bottom: 18px; }
+  .stat { gap: 7px; }
+  .stat b { font-size: 29px; }
+  .stat span { font-size: 9.5px; max-width: 86px; }
+  .hero-note { font-size: 11.5px; align-items: flex-start; }
+  .sun-emblem { width: min(84vw, 390px); }
+  .chip { font-size: 10px; padding: 6px 10px; gap: 6px; }
+  .chip-1 { top: 6%; right: -1%; }
+  .chip-2 { bottom: 19%; left: -2%; }
+  .chip-3 { bottom: 1%; right: 1%; }
+  .text-ring text { font-size: 21px; letter-spacing: 5px; }
+
+  .marquee { padding: 14px 0; }
+  .marquee-group { gap: 20px; padding-right: 20px; }
+  .marquee-group span { font-size: 18px; }
+
+  .steps { margin: 24px 0 16px; gap: 10px; }
+  .step { padding: 14px 14px; gap: 12px; border-radius: 18px; }
+  .step-num { min-width: 36px; font-size: 22px; }
+  .step h3 { font-size: 18px; }
+  .step p { font-size: 13.5px; }
+  .pro-tip { font-size: 13px; padding: 11px 13px; margin-bottom: 20px; }
+  .pills { gap: 6px; }
+  .rhythm-cta { gap: 12px; }
+  .frame-top { padding: 9px 11px; font-size: 8.5px; gap: 6px; }
+  .frame-top .frame-chip { padding: 2px 7px; }
+  .game-frame figcaption { font-size: 11.5px; padding: 9px 12px; }
+  .controls-card { padding: 12px 13px; gap: 8px; border-radius: 18px; }
+  .ctrl-row { font-size: 12px; gap: 9px; }
+  .kbd { min-width: 36px; padding: 4px 7px; font-size: 10px; }
+  .mini-arena { width: 88%; }
+
+  .raga-controls { gap: 8px; margin-top: 20px; }
+  .raga-controls .btn { flex: 1 1 auto; }
+  .raga-stage { width: min(100%, 380px); }
+  .swara-pad { width: clamp(44px, 13.5%, 58px); }
+  .swara-pad b { font-size: 17px; }
+  .stage-center small { display: none; }
+
+  .atlas .section-head, .mysteries .section-head { margin-bottom: 26px; }
+  .meter-total strong { font-size: clamp(34px, 9vw, 42px); }
+  .meter-count { padding: 6px 11px; font-size: 11px; }
+  .meter-bar { height: 9px; margin: 13px 0 11px; }
+
+  .final-cta { padding: 84px 0; }
+  .final-title { margin-bottom: 26px; }
+  .final-note { margin-top: 16px; }
+  .btn-xl { padding: 16px 28px; font-size: 15.5px; }
+
+  .footer { padding-top: 56px; }
+  .footer-diya { width: 82px; }
+  .footer-col a, .footer-col button { padding: 5px 0; }
+
+  /* modals */
+  .modal-layer { padding: 10px; }
+  .modal-card { padding: 24px 17px 22px; border-radius: 24px; max-height: calc(100dvh - 20px); }
+  .modal-x { top: 10px; right: 10px; width: 34px; height: 34px; }
+  .modal-card h3 { font-size: 23px; }
+  .diya-scene { width: 224px; height: 172px; margin-bottom: 2px; }
+  .chai-cup { width: 82px; right: -6px; bottom: 6px; }
+  .chai-label { font-size: 9px; }
+  .diya-quote { font-size: 15px; padding: 12px 14px; margin: 14px auto 18px; }
+  .arch-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-stats > div { padding: 10px 8px; }
+  .arch-stats strong { font-size: 20px; }
+  .secret-reveal { padding: 24px 17px 18px; border-radius: 24px; }
+  .sr-glyph { width: 56px; height: 56px; font-size: 25px; }
+  #srDesc { font-size: 13.5px; }
+  .toast { font-size: 12.5px; padding: 10px 15px; }
+  .toast-stack { bottom: 14px; }
+
+  .gm-card { padding: 20px 15px; border-radius: 24px; }
+  .gm-card h2 { font-size: 26px; }
+  .gm-sub { font-size: 13px; margin-bottom: 16px; }
+  .gm-actions { gap: 7px; }
+  .gm-actions .btn { flex: 1 1 auto; padding: 11px 15px; font-size: 12.5px; }
+  .gm-grid { gap: 9px; margin-top: 16px; }
+  .gm-block { padding: 13px; border-radius: 16px; }
+  .gm-grid .gm-block.gm-sound { flex-direction: column; align-items: stretch; gap: 10px; }
+  .gm-grid .gm-block.gm-sound label { flex: 0 0 auto; width: 100%; }
+  .gm-sound label span { width: 52px; flex: 0 0 auto; }
+  .over-score-row { margin-bottom: 14px; gap: 2px 10px; }
+  .over-stats > div { padding: 10px 6px; }
+  .over-stats b { font-size: 19px; }
+  .over-stats small { font-size: 8.5px; }
+  .over-unlocked { margin-bottom: 14px; }
+}
+
+/* --------------------------------------------------------------------------
+   ≤ 430px
+   -------------------------------------------------------------------------- */
+@media (max-width: 430px) {
+  .container { width: calc(100% - 28px); }
+  .brand-word small { display: none; }
+  .brand-word { letter-spacing: .12em; font-size: 17px; }
+  .nav { padding-left: 12px; }
+  .lang-switch button { min-width: 27px; padding: 5px 5px; font-size: 10px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .menu-btn { width: 34px; }
+
+  .hero-title { font-size: clamp(37px, 11.6vw, 50px); }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .hero-stats { gap: 14px 18px; }
+  .stat b { font-size: 27px; }
+  .stat span { max-width: 78px; font-size: 9px; }
+  .chip-2 { left: -1%; }
+  .secret-star { left: 4%; top: 76%; }
+
+  .ex-feature .ex-art { height: 196px; }
+  .mini-arena { width: 92%; }
+  .ex-art { height: 148px; }
+  .art-count { font-size: 58px; }
+  .vinyl { width: 84px; height: 84px; }
+  .sound-bars { height: 56px; gap: 4px; }
+  .ex-body h3 { font-size: 22px; }
+
+  .const-grid { gap: 9px; }
+  .const-card { padding: 13px 12px 12px; border-radius: 18px; }
+  .const-sigil { height: 78px; }
+  .const-name { font-size: 17.5px; }
+  .const-name small { font-size: 9px; letter-spacing: .1em; }
+  .const-lore { font-size: 12px; -webkit-line-clamp: 3; }
+  .const-idx { display: none; }
+  .const-head { justify-content: flex-end; }
+
+  .raga-stage { width: min(100%, 330px); }
+  .swara-pad { width: clamp(39px, 13.5%, 48px); }
+  .swara-pad b { font-size: 15px; }
+  .swara-pad small { font-size: 7px; }
+  .raga-status { font-size: 13.5px; }
+
+  .myst-card { padding: 17px 15px; }
+  .myst-title { font-size: 20px; }
+
+  .over-stats { gap: 6px; }
+  .over-stats b { font-size: 18px; }
+  .gm-actions .btn { flex: 1 1 100%; }
+  .over-const { font-size: 10.5px; padding: 4px 9px; }
+
+  /* HUD tight fit */
+  .game-hud { padding: 10px 10px 12px; }
+  .hud-left { gap: 5px; }
+  .hud-pause { width: 34px; height: 34px; }
+  .flames { padding: 5px 6px; gap: 2px; }
+  .flame { width: 14px; height: 14px; }
+  .zen-badge { padding: 5px 7px; font-size: 7.5px; letter-spacing: .08em; }
+  .chapter-chip { padding: 6px 8px; gap: 4px; }
+  .chapter-chip small { display: none; }
+  .chapter-roman { font-size: 16px; }
+  .hud-label { font-size: 8.5px; letter-spacing: .22em; }
+  .hud-next { gap: 6px; padding: 5px 10px; max-width: 94vw; }
+  .next-label { display: none; }
+  .next-main strong { font-size: 12.5px; }
+  .next-track { width: 48px; }
+  #nextConstTxt { font-size: 9px; }
+  .prana-wrap { width: 44vw; }
+  .bloom-btn { width: 70px; }
+  .bloom-label { font-size: 9px; letter-spacing: .1em; }
+  .boss-bar { top: 88px; width: 88vw; }
+  .chapter-banner { top: 21%; }
+  .boss-top { font-size: 9px; }
+}
+
+/* --------------------------------------------------------------------------
+   very small phones
+   -------------------------------------------------------------------------- */
+@media (max-width: 350px) {
+  .brand-word { font-size: 15.5px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .lang-switch button { min-width: 25px; padding: 4px 4px; }
+  .raga-stage { width: min(100%, 290px); }
+  .swara-pad { width: clamp(35px, 13.5%, 43px); }
+  .swara-pad b { font-size: 13.5px; }
+  .const-grid { grid-template-columns: 1fr; }
+  .const-lore { -webkit-line-clamp: 2; }
+}
+
+/* --------------------------------------------------------------------------
+   short landscape viewports (phones on their side)
+   -------------------------------------------------------------------------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero { padding-top: 104px; }
+  .sound-panel { top: 66px; max-height: calc(100vh - 76px); overflow-y: auto; }
+  .mobile-drawer { padding-top: 76px; }
+  .drawer-link { padding: 10px 4px; font-size: 21px; }
+  .game-hud { padding: 8px 16px 10px; }
+  .hud-next, .hud-hint { display: none; }
+  body.game-open .toast-stack { top: 92px; }
+  .boss-bar { top: 62px; }
+  .chapter-banner { top: 20%; }
+  .bloom-btn { width: 62px; }
+  .bloom-btn kbd { display: none; }
+  .flames { padding: 5px 8px; }
+  .game-modal { align-items: start; padding: 8px 12px; }
+  .gm-card { margin: auto; padding: 16px 20px; max-width: 620px; }
+  .gm-card h2 { font-size: 24px; margin-bottom: 6px; }
+  .gm-sub { margin-bottom: 10px; font-size: 12.5px; }
+  .gm-grid { margin-top: 10px; gap: 8px; }
+  .gm-actions { margin-bottom: 0; }
+  .gm-actions .btn { padding: 9px 16px; }
+  .over-score-row { margin-bottom: 8px; }
+  .over-score-row strong { font-size: 46px; }
+  .over-stats { margin-bottom: 8px; }
+  .over-unlocked { margin-bottom: 8px; padding: 8px 10px; }
+  .over-unlocked h4 { margin-bottom: 4px; }
+  .modal-layer { align-items: start; padding: 8px; }
+  .modal-card { margin: auto; padding: 18px 22px; max-height: none; }
+  .diya-scene { width: 180px; height: 140px; }
+  .arch-stats { margin: 10px 0; }
+  .arch-quote { margin: 8px auto 6px; }
+  .arch-credits { margin-bottom: 10px; }
+}
+
+/* --------------------------------------------------------------------------
+   reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; transform: none !important; }
+  .game-frame, .rhythm-visual:hover .game-frame { transform: none !important; }
+  .ex-card:hover, .const-card:hover, .myst-card:hover { transform: none !important; }
+  .sun-emblem { transform: none !important; }
+  .grain { animation: none !important; }
+}
